@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo Tributário - Sistema Realidade Tributária</title>
+    <style>
+        /* CSS - Estilos para a página de cálculo tributário */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Calculator Section */
+        .calculator {
+            padding: 3rem 0;
+        }
+
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .calculator-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .calculator-results {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+
+        /* Results Styles */
+        .result-item {
+            padding: 1rem;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .result-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .result-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .result-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .tax-breakdown {
+            margin-top: 1rem;
+        }
+
+        .tax-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tax-item:last-child {
+            border-bottom: none;
+        }
+
+        .tax-name {
+            font-weight: 500;
+        }
+
+        .tax-value {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .total-tax {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-top: 2px solid var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        /* Comparison Section */
+        .comparison {
+            padding: 3rem 0;
+            background-color: #f5f7fa;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .comparison-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .comparison-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .comparison-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .manual-value {
+            color: var(--accent-color);
+        }
+
+        .system-value {
+            color: var(--success-color);
+        }
+
+        .savings {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--success-color);
+            margin-top: 1rem;
+        }
+
+        /* Tips Section */
+        .tips {
+            padding: 3rem 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tip-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--secondary-color);
+        }
+
+        .tip-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            .calculator-container,
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🏠</span>
+                    <h1>Sistema Realidade Tributária</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="index.html#features">Funcionalidades</a></li>
+                        <li><a href="index.html#team">Equipe</a></li>
+                        <li><a href="index.html#contact">Contato</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Calculadora Tributária para Imóveis</h2>
+            <p>Calcule automaticamente os impostos e taxas do seu imóvel e descubra oportunidades de economia</p>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 1rem;">Simulador de Tributos</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: #666;">
+                Preencha os dados do seu imóvel para calcular automaticamente os principais tributos e encargos.
+            </p>
+            
+            <div class="calculator-container">
+                <!-- Formulário de entrada -->
+                <div class="calculator-form">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--primary-color);">Dados do Imóvel</h3>
+                    
+                    <div class="form-group">
+                        <label for="propertyType">Tipo de Imóvel</label>
+                        <select id="propertyType">
+                            <option value="residencial">Residencial</option>
+                            <option value="comercial">Comercial</option>
+                            <option value="rural">Rural</option>
+                            <option value="terreno">Terreno</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="propertyValue">Valor do Imóvel (R$)</label>
+                        <input type="number" id="propertyValue" placeholder="Ex: 500000" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">Município</label>
+                        <select id="city">
+                            <option value="sao-paulo">São Paulo/SP</option>
+                            <option value="rio-de-janeiro">Rio de Janeiro/RJ</option>
+                            <option value="belo-horizonte">Belo Horizonte/MG</option>
+                            <option value="brasilia">Brasília/DF</option>
+                            <option value="salvador">Salvador/BA</option>
+                            <option value="outro">Outro Município</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="area">Área Construída (m²)</label>
+                        <input type="number" id="area" placeholder="Ex: 120" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="usage">Uso do Imóvel</label>
+                        <select id="usage">
+                            <option value="propria">Moradia Própria</option>
+                            <option value="aluguel">Aluguel</option>
+                            <option value="comercial">Uso Comercial</option>
+                            <option value="vazio">Imóvel Vazio</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ownerAge">Idade do Proprietário</label>
+                        <input type="number" id="ownerAge" placeholder="Ex: 45" min="0" max="120">
+                    </div>
+                    
+                    <button id="calculateBtn" class="btn">Calcular Tributos</button>
+                    <button id="resetBtn" class="btn btn-secondary" style="margin-top: 1rem;">Limpar Campos</button>
+                </div>
+                
+                <!-- Resultados -->
+                <div class="calculator-results">
+                    <h3 style="color: var(--primary-color);">Resultados do Cálculo</h3>
+                    
+                    <div class="result-item">
+                        <h3>IPTU Anual</h3>
+                        <div class="result-value" id="iptuResult">R$ 0,00</div>
+                        <div class="result-description">Imposto sobre a Propriedade Predial e Territorial Urbana</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <h3>ITBI (na compra)</h3>
+                        <div class="result-value" id="itbiResult">R$ 0,00</div>
+                        <div class="result-description">Imposto sobre Transmissão de Bens Imóveis</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <h3>Taxa de Limpeza</h3>
+                        <div class="result-value" id="cleaningResult">R$ 0,00</div>
+                        <div class="result-description">Taxa de Coleta de Lixo Urbano</div>
+                    </div>
+                    
+                    <div class="result-item">
+                        <h3>Taxa de Incêndio</h3>
+                        <div class="result-value" id="fireResult">R$ 0,00</div>
+                        <div class="result-description">Taxa do Corpo de Bombeiros</div>
+                    </div>
+                    
+                    <div class="tax-breakdown">
+                        <h4 style="margin-bottom: 1rem; color: var(--primary-color);">Detalhamento Anual</h4>
+                        
+                        <div class="tax-item">
+                            <span class="tax-name">IPTU</span>
+                            <span class="tax-value" id="iptuDetail">R$ 0,00</span>
+                        </div>
+                        
+                        <div class="tax-item">
+                            <span class="tax-name">Taxa de Limpeza</span>
+                            <span class="tax-value" id="cleaningDetail">R$ 0,00</span>
+                        </div>
+                        
+                        <div class="tax-item">
+                            <span class="tax-name">Taxa de Incêndio</span>
+                            <span class="tax-value" id="fireDetail">R$ 0,00</span>
+                        </div>
+                        
+                        <div class="tax-item">
+                            <span class="tax-name">Taxa Condominial (estimada)</span>
+                            <span class="tax-value" id="condoDetail">R$ 0,00</span>
+                        </div>
+                        
+                        <div class="total-tax">
+                            <span>Total Anual:</span>
+                            <span id="totalDetail">R$ 0,00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-item" style="background-color: #e8f5e9; border-left-color: var(--success-color);">
+                        <h3>Economia Potencial</h3>
+                        <div class="result-value" id="savingsResult">R$ 0,00</div>
+                        <div class="result-description">Valor que poderia ser economizado com orientação fiscal adequada</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 1rem;">Comparação: Gestão Manual vs Sistema</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: #666;">
+                Veja a diferença entre calcular seus tributos manualmente e usar nosso sistema especializado
+            </p>
+            
+            <div class="comparison-container">
+                <div class="comparison-card">
+                    <h3>Gestão Manual</h3>
+                    <div class="comparison-value manual-value" id="manualTotal">R$ 0,00</div>
+                    <p>Valor total estimado de tributos sem otimização</p>
+                    <ul style="text-align: left; margin-top: 1rem; list-style-position: inside;">
+                        <li>Risco de esquecimento de pagamentos</li>
+                        <li>Multas por atraso</li>
+                        <li>Falta de aproveitamento de benefícios</li>
+                        <li>Dificuldade em acompanhar alterações</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-card">
+                    <h3>Com Nosso Sistema</h3>
+                    <div class="comparison-value system-value" id="systemTotal">R$ 0,00</div>
+                    <p>Valor otimizado com nosso sistema especializado</p>
+                    <ul style="text-align: left; margin-top: 1rem; list-style-position: inside;">
+                        <li>Alertas automáticos de vencimento</li>
+                        <li>Identificação de benefícios fiscais</li>
+                        <li>Pagamento facilitado</li>
+                        <li>Atualização automática de legislação</li>
+                    </ul>
+                    
+                    <div class="savings" id="comparisonSavings">Economia de R$ 0,00</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--primary-color); margin-bottom: 1rem;">Dicas para Redução Tributária</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 2rem; color: #666;">
+                Conheça algumas estratégias para reduzir legalmente a carga tributária do seu imóvel
+            </p>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🏡</div>
+                    <h3>Isenção para Moradia Própria</h3>
+                    <p>Muitos municípios oferecem isenção ou desconto no IPTU para imóveis utilizados como moradia própria, especialmente para idosos e pessoas com deficiência.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">📋</div>
+                    <h3>Revisão do Valor Venal</h3>
+                    <p>Verifique se o valor venal do imóvel declarado pela prefeitura está correto. Em muitos casos, é possível solicitar a revisão e reduzir a base de cálculo do IPTU.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">💳</div>
+                    <h3>Pagamento à Vista</h3>
+                    <p>Pagamento do IPTU à vista geralmente oferece descontos significativos em relação ao parcelamento. Planeje-se para aproveitar essa economia.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <div class="tip-icon">📅</div>
+                    <h3>Programe os Pagamentos</h3>
+                    <p>Organize um calendário fiscal para não perder prazos e evitar multas por atraso, que podem aumentar significativamente o valor a pagar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sistema Realidade Tributária</h3>
+                    <p>Automação e inteligência na gestão fiscal de imóveis.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="index.html#features">Funcionalidades</a></li>
+                        <li><a href="calculadora.html">Cálculo Tributário</a></li>
+                        <li><a href="index.html#team">Equipe</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li>Email: contato@realidadetributaria.com</li>
+                        <li>Telefone: (11) 99999-9999</li>
+                        <li>Endereço: São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Sistema Realidade Tributária dos Proprietários. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript - Funcionalidades da calculadora
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos do DOM
+            const calculateBtn = document.getElementById('calculateBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const propertyType = document.getElementById('propertyType');
+            const propertyValue = document.getElementById('propertyValue');
+            const city = document.getElementById('city');
+            const area = document.getElementById('area');
+            const usage = document.getElementById('usage');
+            const ownerAge = document.getElementById('ownerAge');
+            
+            // Elementos de resultados
+            const iptuResult = document.getElementById('iptuResult');
+            const itbiResult = document.getElementById('itbiResult');
+            const cleaningResult = document.getElementById('cleaningResult');
+            const fireResult = document.getElementById('fireResult');
+            
+            // Elementos de detalhamento
+            const iptuDetail = document.getElementById('iptuDetail');
+            const cleaningDetail = document.getElementById('cleaningDetail');
+            const fireDetail = document.getElementById('fireDetail');
+            const condoDetail = document.getElementById('condoDetail');
+            const totalDetail = document.getElementById('totalDetail');
+            const savingsResult = document.getElementById('savingsResult');
+            
+            // Elementos de comparação
+            const manualTotal = document.getElementById('manualTotal');
+            const systemTotal = document.getElementById('systemTotal');
+            const comparisonSavings = document.getElementById('comparisonSavings');
+            
+            // Menu mobile
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const nav = document.querySelector('nav ul');
+            
+            mobileMenu.addEventListener('click', function() {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Fechar menu ao clicar em um link (mobile)
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        nav.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Calcular tributos
+            calculateBtn.addEventListener('click', function() {
+                // Validar campos
+                if (!propertyValue.value || propertyValue.value <= 0) {
+                    alert('Por favor, informe o valor do imóvel.');
+                    propertyValue.focus();
+                    return;
+                }
+                
+                if (!area.value || area.value <= 0) {
+                    alert('Por favor, informe a área construída.');
+                    area.focus();
+                    return;
+                }
+                
+                // Coletar dados
+                const value = parseFloat(propertyValue.value);
+                const areaValue = parseFloat(area.value);
+                const age = ownerAge.value ? parseInt(ownerAge.value) : 0;
+                
+                // Calcular tributos baseados no valor do imóvel e outros fatores
+                const iptu = calculateIPTU(value, city.value, areaValue, usage.value, age);
+                const itbi = calculateITBI(value, city.value);
+                const cleaning = calculateCleaningTax(city.value, areaValue);
+                const fire = calculateFireTax(city.value, areaValue);
+                const condo = calculateCondoFee(value, areaValue);
+                
+                // Calcular totais
+                const totalAnnual = iptu + cleaning + fire + condo;
+                const savings = calculateSavings(totalAnnual, usage.value, age);
+                
+                // Atualizar resultados
+                iptuResult.textContent = formatCurrency(iptu);
+                itbiResult.textContent = formatCurrency(itbi);
+                cleaningResult.textContent = formatCurrency(cleaning);
+                fireResult.textContent = formatCurrency(fire);
+                
+                iptuDetail.textContent = formatCurrency(iptu);
+                cleaningDetail.textContent = formatCurrency(cleaning);
+                fireDetail.textContent = formatCurrency(fire);
+                condoDetail.textContent = formatCurrency(condo);
+                totalDetail.textContent = formatCurrency(totalAnnual);
+                savingsResult.textContent = formatCurrency(savings);
+                
+                // Atualizar comparação
+                const manualCalculation = totalAnnual * 1.15; // 15% a mais por falta de otimização
+                const systemCalculation = totalAnnual - savings;
+                
+                manualTotal.textContent = formatCurrency(manualCalculation);
+                systemTotal.textContent = formatCurrency(systemCalculation);
+                comparisonSavings.textContent = `Economia de ${formatCurrency(manualCalculation - systemCalculation)}`;
+            });
+            
+            // Limpar campos
+            resetBtn.addEventListener('click', function() {
+                propertyValue.value = '';
+                area.value = '';
+                ownerAge.value = '';
+                
+                // Resetar resultados
+                iptuResult.textContent = 'R$ 0,00';
+                itbiResult.textContent = 'R$ 0,00';
+                cleaningResult.textContent = 'R$ 0,00';
+                fireResult.textContent = 'R$ 0,00';
+                
+                iptuDetail.textContent = 'R$ 0,00';
+                cleaningDetail.textContent = 'R$ 0,00';
+                fireDetail.textContent = 'R$ 0,00';
+                condoDetail.textContent = 'R$ 0,00';
+                totalDetail.textContent = 'R$ 0,00';
+                savingsResult.textContent = 'R$ 0,00';
+                
+                manualTotal.textContent = 'R$ 0,00';
+                systemTotal.textContent = 'R$ 0,00';
+                comparisonSavings.textContent = 'Economia de R$ 0,00';
+            });
+            
+            // Funções de cálculo
+            function calculateIPTU(value, city, area, usage, age) {
+                // Base de cálculo simplificada
+                let rate = 0;
+                
+                // Taxas por cidade (exemplos)
+                switch(city) {
+                    case 'sao-paulo':
+                        rate = 0.01; // 1%
+                        break;
+                    case 'rio-de-janeiro':
+                        rate = 0.008; // 0.8%
+                        break;
+                    case 'belo-horizonte':
+                        rate = 0.009; // 0.9%
+                        break;
+                    case 'brasilia':
+                        rate = 0.007; // 0.7%
+                        break;
+                    case 'salvador':
+                        rate = 0.011; // 1.1%
+                        break;
+                    default:
+                        rate = 0.01; // 1% padrão
+                }
+                
+                // Ajustes por uso
+                if (usage === 'propria') {
+                    rate *= 0.9; // 10% de desconto para moradia própria
+                }
+                
+                // Ajustes por idade (isenção para idosos em alguns casos)
+                if (age >= 65) {
+                    rate *= 0.8; // 20% de desconto para idosos
+                }
+                
+                return value * rate;
+            }
+            
+            function calculateITBI(value, city) {
+                // ITBI é pago apenas na compra (calculamos como se fosse uma transação)
+                let rate = 0;
+                
+                switch(city) {
+                    case 'sao-paulo':
+                        rate = 0.03; // 3%
+                        break;
+                    case 'rio-de-janeiro':
+                        rate = 0.02; // 2%
+                        break;
+                    case 'belo-horizonte':
+                        rate = 0.025; // 2.5%
+                        break;
+                    case 'brasilia':
+                        rate = 0.02; // 2%
+                        break;
+                    case 'salvador':
+                        rate = 0.035; // 3.5%
+                        break;
+                    default:
+                        rate = 0.03; // 3% padrão
+                }
+                
+                return value * rate;
+            }
+            
+            function calculateCleaningTax(city, area) {
+                // Taxa de limpeza baseada na área
+                let baseRate = 0;
+                
+                switch(city) {
+                    case 'sao-paulo':
+                        baseRate = 10;
+                        break;
+                    case 'rio-de-janeiro':
+                        baseRate = 8;
+                        break;
+                    case 'belo-horizonte':
+                        baseRate = 9;
+                        break;
+                    case 'brasilia':
+                        baseRate = 7;
+                        break;
+                    case 'salvador':
+                        baseRate = 11;
+                        break;
+                    default:
+                        baseRate = 10; // padrão
+                }
+                
+                return baseRate * area;
+            }
+            
+            function calculateFireTax(city, area) {
+                // Taxa de incêndio baseada na área
+                let baseRate = 0;
+                
+                switch(city) {
+                    case 'sao-paulo':
+                        baseRate = 5;
+                        break;
+                    case 'rio-de-janeiro':
+                        baseRate = 4;
+                        break;
+                    case 'belo-horizonte':
+                        baseRate = 4.5;
+                        break;
+                    case 'brasilia':
+                        baseRate = 3.5;
+                        break;
+                    case 'salvador':
+                        baseRate = 5.5;
+                        break;
+                    default:
+                        baseRate = 5; // padrão
+                }
+                
+                return baseRate * area;
+            }
+            
+            function calculateCondoFee(value, area) {
+                // Estimativa de taxa condominial (se aplicável)
+                // Baseada no valor do imóvel e área
+                return (value * 0.001) + (area * 2);
+            }
+            
+            function calculateSavings(totalAnnual, usage, age) {
+                // Calcula economia potencial com orientação adequada
+                let savings = totalAnnual * 0.1; // 10% base
+                
+                // Economias adicionais baseadas em cenários
+                if (usage === 'propria' && age >= 65) {
+                    savings += totalAnnual * 0.05; // 5% adicional para idosos
+                }
+                
+                if (usage === 'aluguel') {
+                    savings += totalAnnual * 0.03; // 3% adicional para imóveis alugados
+                }
+                
+                return savings;
+            }
+            
+            function formatCurrency(value) {
+                return new Intl.NumberFormat('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL'
+                }).format(value);
+            }
+            
+            // Ajustar menu para dispositivos móveis
+            function adjustMenu() {
+                if (window.innerWidth > 768) {
+                    nav.style.display = 'flex';
+                } else {
+                    nav.style.display = 'none';
+                }
+            }
+            
+            window.addEventListener('resize', adjustMenu);
+            adjustMenu();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Realidade Tributária dos Proprietários</title>
+    <style>
+        /* CSS - Estilos para o site */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary-color);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 0;
+            background-color: #f5f7fa;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .about-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+
+        .team-member:hover {
+            background-color: #f5f7fa;
+            transform: translateY(-5px);
+        }
+
+        .member-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary-color);
+        }
+
+        .team-member h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .team-member p {
+            color: #666;
+        }
+
+        /* Demo Section */
+        .demo {
+            padding: 5rem 0;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .demo h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .demo p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 0;
+            background-color: white;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem 0;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🏠</span>
+                    <h1>Sistema Realidade Tributária</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#features">Funcionalidades</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#team">Equipe</a></li>
+                        <li><a href="#demo">Demonstração</a></li>
+                        <li><a href="#contact">Contato</a></li>
+                    </ul>
+                </nav>
+                <div class="mobile-menu">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Automação e Inteligência na Gestão Fiscal de Imóveis</h2>
+            <p>O Sistema Realidade Tributária dos Proprietários é uma solução completa para simplificar e otimizar a gestão fiscal dos seus imóveis, proporcionando economia de tempo e recursos.</p>
+            <a href="#demo" class="btn">Experimente Agora</a>
+            <a href="#features" class="btn btn-secondary">Saiba Mais</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Funcionalidades Principais</h2>
+                <p>Descubra como nossa aplicação pode transformar a gestão fiscal dos seus imóveis</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Análise Fiscal Automatizada</h3>
+                    <p>Obtenha análises detalhadas sobre a situação fiscal dos seus imóveis com relatórios automáticos e personalizados.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Alertas de Vencimento</h3>
+                    <p>Receba notificações automáticas sobre vencimentos de impostos e taxas para evitar multas e juros.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💸</div>
+                    <h3>Otimização Tributária</h3>
+                    <p>Identifique oportunidades de economia fiscal com recomendações personalizadas baseadas em seus imóveis.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Projeções Financeiras</h3>
+                    <p>Visualize projeções de custos fiscais futuros para melhor planejamento financeiro.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Acesso Multiplataforma</h3>
+                    <p>Acesse o sistema de qualquer dispositivo, com aplicativos para desktop, web e mobile.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Segurança de Dados</h3>
+                    <p>Seus dados fiscais são protegidos com criptografia de ponta a ponta e backups regulares.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre o Sistema</h2>
+                    <p>O Sistema Realidade Tributária dos Proprietários foi desenvolvido para resolver os desafios enfrentados por proprietários de imóveis na gestão de suas obrigações fiscais.</p>
+                    <p>Com o aumento da complexidade tributária no Brasil, manter o controle de IPTU, ITBI, taxas condominiais e outros encargos tornou-se uma tarefa complexa e que consome tempo valioso.</p>
+                    <p>Nossa solução utiliza inteligência artificial e automação para simplificar esse processo, oferecendo uma visão clara e organizada de todas as obrigações fiscais relacionadas aos seus imóveis.</p>
+                    <a href="#contact" class="btn">Entre em Contato</a>
+                </div>
+                                <div class="about-image">
+                    <!-- Imagem da calculadora tributária -->
+                    <div style="background-color: #f8f9fa; height: 300px; display: flex; align-items: center; justify-content: center; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                        <div style="background-color: #2c3e50; color: white; padding: 2rem; border-radius: 8px; font-family: 'Courier New', monospace; text-align: center;">
+                            <div style="background-color: #1a2530; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #3498db;">551.14</span>
+                                    <span style="color: #e74c3c;">537.37</span>
+                                    <span style="color: #27ae60;">558.52</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #3498db;">550.76</span>
+                                    <span style="color: #e74c3c;">538.29</span>
+                                    <span style="color: #27ae60;">557.16</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #3498db;">549.55</span>
+                                    <span style="color: #e74c3c;">545.5</span>
+                                    <span style="color: #27ae60;">557.07</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #3498db;">549.33</span>
+                                    <span style="color: #e74c3c;">-21</span>
+                                    <span style="color: #27ae60;">559.71</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #3498db;">544.39</span>
+                                    <span style="color: #e74c3c;">-18</span>
+                                    <span style="color: #27ae60;">158.35</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span style="color: #3498db;">547.06</span>
+                                    <span style="color: #e74c3c;">546.72</span>
+                                    <span style="color: #27ae60;">546.66</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between;">
+                                    <span style="color: #3498db;">547.3</span>
+                                    <span style="color: #e74c3c;">545.4</span>
+                                    <span style="color: #27ae60;">54</span>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem;">
+                                <button style="background-color: #3498db; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">ON/C</button>
+                                <button style="background-color: #e74c3c; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">CE</button>
+                                <button style="background-color: #95a5a6; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">MRC</button>
+                                <button style="background-color: #95a5a6; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">M—</button>
+                                <button style="background-color: #95a5a6; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">M+</button>
+                                <button style="background-color: #34495e; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">7</button>
+                                <button style="background-color: #34495e; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">8</button>
+                                <button style="background-color: #34495e; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">9</button>
+                                <button style="background-color: #f39c12; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">%</button>
+                                <button style="background-color: #f39c12; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">√</button>
+                                <button style="background-color: #34495e; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">4</button>
+                                <button style="background-color: #34495e; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">5</button>
+                                <button style="background-color: #34495e; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">6</button>
+                                <button style="background-color: #f39c12; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">×</button>
+                                <button style="background-color: #34495e; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">1</button>
+                                <button style="background-color: #34495e; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">2</button>
+                                <button style="background-color: #34495e; color: white; border: none; padding: 0.5rem; border-radius: 4px; cursor: pointer;">3</button>
+                            </div>
+                            <div style="margin-top: 1rem; font-size: 0.8rem; color: #bdc3c7;">
+                                Calculadora Tributária - Sistema Realidade Tributária
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nossa Equipe</h2>
+                <p>Conheça os desenvolvedores por trás do Sistema Realidade Tributária</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-photo">K</div>
+                    <h3>Kaik</h3>
+                    <p>Desenvolvedor Full Stack</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">E</div>
+                    <h3>Enzo</h3>
+                    <p>Especialista em UX/UI</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">M</div>
+                    <h3>Matheus</h3>
+                    <p>Analista de Sistemas</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-photo">H</div>
+                    <h3>Henrique</h3>
+                    <p>Especialista em Fiscal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo" id="demo">
+        <div class="container">
+            <h2>Experimente o Sistema</h2>
+            <p>Teste gratuitamente as funcionalidades do Sistema Realidade Tributária e descubra como podemos simplificar a gestão fiscal dos seus imóveis.</p>
+            <a href="./index2.html" class="btn">Solicitar Demonstração</a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Entre em Contato</h2>
+                <p>Tem dúvidas ou precisa de mais informações? Entre em contato conosco!</p>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nome</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Assunto</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sistema Realidade Tributária</h3>
+                    <p>Automação e inteligência na gestão fiscal de imóveis.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#features">Funcionalidades</a></li>
+                        <li><a href="#about">Sobre</a></li>
+                        <li><a href="#team">Equipe</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul>
+                        <li>Email: contato@realidadetributaria.com</li>
+                        <li>Telefone: (11) 99999-9999</li>
+                        <li>Endereço: São Paulo, SP</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Sistema Realidade Tributária dos Proprietários. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript - Funcionalidades do site
+        document.addEventListener('DOMContentLoaded', function() {
+            // Menu mobile
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const nav = document.querySelector('nav ul');
+            
+            mobileMenu.addEventListener('click', function() {
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+            
+            // Fechar menu ao clicar em um link (mobile)
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (window.innerWidth <= 768) {
+                        nav.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Formulário de contato
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Simulação de envio do formulário
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                
+                alert(`Obrigado, ${name}! Sua mensagem foi enviada com sucesso. Entraremos em contato através do e-mail ${email} em breve.`);
+                
+                // Limpar formulário
+                contactForm.reset();
+            });
+            
+            // Scroll suave para âncoras
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Animação de cards ao rolar a página
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Aplicar animação aos cards de funcionalidades
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(card);
+            });
+            
+            // Aplicar animação aos membros da equipe
+            const teamMembers = document.querySelectorAll('.team-member');
+            teamMembers.forEach(member => {
+                member.style.opacity = '0';
+                member.style.transform = 'translateY(20px)';
+                member.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(member);
+            });
+            
+            // Ajustar menu para dispositivos móveis
+            function adjustMenu() {
+                if (window.innerWidth > 768) {
+                    nav.style.display = 'flex';
+                } else {
+                    nav.style.display = 'none';
+                }
+            }
+            
+            window.addEventListener('resize', adjustMenu);
+            adjustMenu();
+        });
+    </script>
+</body>
+</html>
